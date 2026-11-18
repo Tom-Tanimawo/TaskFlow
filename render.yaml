@@ -1,0 +1,12 @@
+# Static frontend only; /api still requires a separately verified same-origin proxy.
+services:
+  - type: web
+    name: taskflow-frontend
+    runtime: static
+    rootDir: Desktop/Task_in_Pind_Okomu/my-app
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeployTrigger: off
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: /api
