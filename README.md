@@ -92,10 +92,8 @@ npm run lint
 
 There is currently no automated test framework or test script configured.
 
-## Deployment requirements and limitations
+## Deployment
 
-The Vite proxy in `vite.config.ts` works only for the development server. `npm run build` produces static assets; it does not provide production `/api` routes or a reverse proxy.
+The Render static-site Blueprint in `render.yaml` rewrites same-origin `/api/*` requests to the TaskFlow backend. This keeps Auth.js cookies and CSRF requests on the frontend origin; the Vite proxy remains for local development only. The deployed Render origin has been checked against the backend's unauthenticated task and registration endpoints. Sign-in and task flows still need an end-to-end check with a real account after the Blueprint rewrite is applied.
 
-Production hosting must provide a compatible **same-origin** `/api` proxy to TaskFlow that preserves Auth.js cookies and CSRF behavior. The frontend origin must also be explicitly trusted by the backend. Do not point the browser directly at the backend, disable CSRF checks, alter request origin headers, or deploy this static build without that compatible proxy. No production proxy has been configured or verified in this repository.
-
-`npm run preview` previews the static build but does not add a production API proxy. Account-level authentication and task flows must be manually tested against the intended deployment environment.
+Do not point the browser directly at the backend, disable CSRF checks, or rewrite request origin headers. `npm run preview` serves only the static build and does not apply the Render API rewrite.
